@@ -168,6 +168,29 @@ Unregistered traits return `nil`. `map` transforms the registered values into
 a new container that shares the environment closure; subsequent registrations
 remain independent.
 
+For device-specific values, the built-in `DeviceTrait` covers `.tvOS` and
+`.iOS(orientation, screen)`, with portrait/landscape and iPhone/iPad variants:
+
+```swift
+var orientation = DeviceTrait.Orientation.portrait
+var screen = DeviceTrait.Screen.iPhone
+let inset = Traitor<DeviceTrait, Double>(
+    orientation: { orientation },
+    screen: { screen }
+)
+inset.register(value: 24, for: .iOS(.portrait, .iPhone))
+inset.register(value: 40, for: .iOS(.portrait, .iPad))
+
+*inset          // 24
+screen = .iPad
+*inset          // 40
+```
+
+To share an environment across containers or select between iOS and tvOS traits,
+use `TraitEnvironment { currentDeviceTrait }` and pass it to
+`Traitor<DeviceTrait, Value>(environment:)`. The caller supplies the current state;
+no UIKit or SwiftUI dependency is required.
+
 Traitor is available in the working tree and has not been released yet; the
 `0.2.0` release shown above does not include it. To migrate from the standalone
 package, replace its package dependency with `justkitten-swift` and select
