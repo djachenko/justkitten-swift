@@ -5,13 +5,14 @@ apps and got rewritten from scratch in every new one. Published because dependin
 on it is easier than copying it, not because the world was waiting for another
 extensions package.
 
-Three separate products, so nothing pulls in more than it needs:
+Four separate products, so nothing pulls in more than it needs:
 
 | Product | Depends on | What's inside |
 |---|---|---|
 | `JustKitten` | — | Foundation, CoreGraphics and `UserDefaults` conveniences |
 | `JustKittenDI` | Swinject | autoregistration on parameter packs, typed keys, `@MainActor` services |
 | `ParaMap` | Swinject | resolving a service with runtime values |
+| `Traitor` | — | values selected by a `Hashable` trait from the current environment |
 
 ## Requirements
 
@@ -137,6 +138,41 @@ let runner: SessionRunner = resolver ~> (SessionRunner.self, with: session, logC
 
 Up to five values, keyed by their static types. The child container lives exactly
 as long as the resolve call, so nothing leaks into the parent graph.
+
+## Traitor
+
+Maps a `Hashable` trait to a value and reads the current trait through an
+environment closure on each access:
+
+```swift
+import Traitor
+
+enum Layout: Hashable {
+    case compact
+    case regular
+}
+
+var layout = Layout.compact
+let spacing = Traitor<Layout, Double>(environment: { layout })
+spacing.register(value: 8, for: .compact)
+spacing.register(value: 16, for: .regular)
+
+spacing.value   // 8
+layout = .regular
+*spacing        // 16; prefix operator, same as spacing.value
+
+let labels = spacing.map { "Spacing: \($0)" }
+```
+
+Unregistered traits return `nil`. `map` transforms the registered values into
+a new container that shares the environment closure; subsequent registrations
+remain independent.
+
+Traitor is available in the working tree and has not been released yet; the
+`0.2.0` release shown above does not include it. To migrate from the standalone
+package, replace its package dependency with `justkitten-swift` and select
+`.product(name: "Traitor", package: "justkitten-swift")`. Keep `import Traitor`
+and existing API calls. The package requirements above also apply to Traitor.
 
 ## Known rough edges
 
