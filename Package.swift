@@ -9,10 +9,10 @@ let package = Package(
         .library(name: "JustKitten", targets: ["JustKitten"]),
         .library(name: "JustKittenDI", targets: ["JustKittenDI"]),
         .library(name: "ParaMap", targets: ["ParaMap"]),
-        .library(name: "Traitor", targets: ["Traitor"])
+        .library(name: "Traitor", targets: ["Traitor"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/Swinject/Swinject", from: "2.10.0")
+        .package(url: "https://github.com/Swinject/Swinject", from: "2.10.0"),
     ],
     targets: [
         .target(name: "JustKitten"),
@@ -22,6 +22,6 @@ let package = Package(
         .testTarget(name: "JustKittenTests", dependencies: ["JustKitten"]),
         .testTarget(name: "ParaMapTests", dependencies: ["ParaMap"]),
         .testTarget(name: "JustKittenDITests", dependencies: ["JustKittenDI"]),
-        .testTarget(name: "TraitorTests", dependencies: ["Traitor"])
+        .testTarget(name: "TraitorTests", dependencies: ["Traitor"]),
     ]
 )
