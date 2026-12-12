@@ -31,3 +31,15 @@ private enum KeyError: Error {
     #expect(throws: KeyError.self) { try words.sorted(by: key, reverse: true) }
     #expect(throws: KeyError.self) { try words.isDistinct(by: key) }
 }
+
+@Test func distinctStopsAfterFirstDuplicate() throws {
+    var visited: [Int] = []
+    let distinct = try [1, 1, 2].isDistinct { value in
+        visited.append(value)
+        if value == 2 { throw KeyError.invalid }
+        return value
+    }
+
+    #expect(!distinct)
+    #expect(visited == [1, 1])
+}
