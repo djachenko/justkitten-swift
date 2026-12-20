@@ -9,6 +9,29 @@ on:
       - '**'
 
 jobs:
-  tests:
-    uses: djachenko/repokit/.github/workflows/swift-tests.yml@0.12
-    secrets: inherit
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Lint
+        run: |
+          which swiftlint || brew install swiftlint
+          swiftlint
+
+      - name: Test on iOS Simulator
+        run: |
+          device_id=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          for runtime, entries in sorted(devices.items(), reverse=True):
+              if ".iOS-" in runtime:
+                  for device in entries:
+                      if device["name"].startswith("iPhone"):
+                          print(device["udid"])
+                          sys.exit(0)
+          sys.exit("No available iPhone simulator")
+          ')
+          xcodebuild test -scheme JustKitten-Package \
+            -destination "platform=iOS Simulator,id=$device_id" \
+            CODE_SIGNING_ALLOWED=NO
