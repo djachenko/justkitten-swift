@@ -1,5 +1,6 @@
 import SwiftUI
 
+@available(macOS 15.0, *)
 public struct AppaModuleTab: TabContent {
     private let module: AnyAppaModule
 

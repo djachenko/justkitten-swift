@@ -16,7 +16,7 @@ Four separate products, so nothing pulls in more than it needs:
 
 ## Requirements
 
-iOS 18, Swift 6 toolchain.
+iOS 18 / macOS 14, Swift 6 toolchain.
 
 ## Installation
 
