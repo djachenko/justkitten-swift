@@ -6,6 +6,7 @@ let package = Package(
     name: "JustKitten",
     platforms: [.iOS(.v18), .macOS(.v14)],
     products: [
+        .library(name: "Appa", targets: ["Appa"]),
         .library(name: "JustKitten", targets: ["JustKitten"]),
         .library(name: "JustKittenDI", targets: ["JustKittenDI"]),
         .library(name: "ParaMap", targets: ["ParaMap"]),
@@ -15,6 +16,7 @@ let package = Package(
         .package(url: "https://github.com/Swinject/Swinject", from: "2.10.0"),
     ],
     targets: [
+        .target(name: "Appa"),
         .target(name: "JustKitten"),
         .target(name: "Traitor"),
         .target(name: "ParaMap", dependencies: ["Swinject"]),
