@@ -1,6 +1,5 @@
 import SwiftUI
 
-@available(macOS 15.0, *)
 public struct AppaModuleTab: TabContent {
     private let module: AnyAppaModule
 
@@ -9,7 +8,11 @@ public struct AppaModuleTab: TabContent {
     }
 
     public var body: some TabContent<ObjectIdentifier> {
-        Tab(module.title, systemImage: module.symbol, value: module.id) {
+        Tab(
+            module.title,
+            systemImage: module.symbol,
+            value: module.id
+        ) {
             module.makeView()
         }
     }
@@ -28,7 +31,9 @@ public struct AnyAppaModule: Identifiable {
         title = type.title
         symbol = type.symbol
 
-        makeView = { AnyView(AppaModuleView<Module>()) }
+        makeView = {
+            AnyView(AppaModuleView<Module>())
+        }
     }
 }
 
